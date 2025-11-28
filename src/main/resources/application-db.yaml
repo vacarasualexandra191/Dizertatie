@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/educatie_financiara
+    username: admin
+    password: admin
+  jpa:
+    show-sql: true

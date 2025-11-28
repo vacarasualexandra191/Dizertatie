@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <preConditions>
+        <runningAs username="admin"/>
+    </preConditions>
+
+    <changeSet id="investment-1" author="alexandra">
+        <sql>
+            CREATE TABLE investment_fund(
+            id uuid primary key,
+            name text not null,
+            type text not null
+            );
+        </sql>
+
+        <sql>
+            CREATE TABLE unit_price(
+            price_date date primary key,
+            investment_fund_id uuid not null,
+            price numeric not null
+            );
+        </sql>
+
+        <sql>
+            CREATE TABLE investment_transaction(
+            id uuid primary key,
+            user_id uuid not null,
+            investment_fund_id uuid not null,
+            units numeric not null,
+            amount numeric not null,
+            transaction_timestamp timestamp
+            );
+        </sql>
+    </changeSet>
+
+    <changeSet id="investment-2" author="alexandra">
+        <sql>
+            ALTER TABLE unit_price
+            DROP CONSTRAINT unit_price_pkey;
+        </sql>
+        <sql>
+            ALTER TABLE unit_price
+            ADD CONSTRAINT unit_price_pkey PRIMARY KEY (price_date,investment_fund_id);
+        </sql>
+
+    </changeSet>
+
+</databaseChangeLog>

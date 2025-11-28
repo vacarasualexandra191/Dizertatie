@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+logging:
+  level:
+    org:springframework: INFO
+
+spring:
+  profiles:
+    include:
+      - db
+  application:
+    name: educatie-financiara
+  liquibase: #CONFIGURATIA DE LIQUIBASE
+    change-log: classpath:/db/master.xml
+  devtools:
+    add-properties: true
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
